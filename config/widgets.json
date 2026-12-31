@@ -1,0 +1,140 @@
+{
+  "version": 4,
+  "general": {
+    "taskbarOff": false,
+    "checkUpdates": false,
+    "reserveSpace": false,
+    "autoUpdate": false,
+    "replaceTaskbar": false,
+    "hideStart": false
+  },
+  "theme": {
+    "mode": "dark",
+    "liquidGlass": true,
+    "source": "wallpaper",
+    "frameTransparency": 1.0,
+    "glassFrame": "soft"
+  },
+  "bar": {
+    "side": "bottom",
+    "style": "glass",
+    "defaultTitle": "ARC",
+    "persistent": false,
+    "centered": true
+  },
+  "dashboard": {
+    "enabled": false
+  },
+  "launcher": {
+    "enabled": false
+  },
+  "osd": {
+    "enabled": false
+  },
+  "session": {
+    "enabled": false
+  },
+  "desktop": {
+    "enabled": true,
+    "musicWallpaper": false,
+    "icons": false,
+    "widgets": [
+      {
+        "kind": "clock",
+        "style": "liquid",
+        "color": "primary",
+        "color2": "tertiary",
+        "background": "liquid",
+        "screen": 0,
+        "x": 0.68,
+        "y": 0.009259259,
+        "width": 330.0,
+        "height": 166.0,
+        "font": "",
+        "tilt": 0.0,
+        "tiltY": 0.0,
+        "layer": 0,
+        "drip": "normal",
+        "bars": 0,
+        "flow": "",
+        "grow": "bottom",
+        "sense": "normal",
+        "tone": "even",
+        "look": "color",
+        "blend": "none",
+        "depth": false,
+        "split": false,
+        "minutesX": -1.0,
+        "minutesY": -1.0,
+        "minutesW": 0.0,
+        "minutesH": 0.0
+      },
+      {
+        "kind": "music",
+        "style": "crystal",
+        "color": "primary",
+        "color2": "tertiary",
+        "background": "liquid",
+        "screen": 0,
+        "x": 0.68,
+        "y": 0.17777778,
+        "width": 342.0,
+        "height": 150.0,
+        "font": "",
+        "tilt": -14.0,
+        "tiltY": 0.0,
+        "layer": 0,
+        "drip": "normal",
+        "bars": 0,
+        "flow": "",
+        "grow": "bottom",
+        "sense": "normal",
+        "tone": "even",
+        "look": "color",
+        "blend": "none",
+        "depth": false,
+        "split": false,
+        "minutesX": -1.0,
+        "minutesY": -1.0,
+        "minutesW": 0.0,
+        "minutesH": 0.0
+      },
+      {
+        "kind": "lyrics",
+        "style": "beautiful",
+        "color": "primary",
+        "color2": "tertiary",
+        "background": "none",
+        "screen": 0,
+        "x": 0.008333334,
+        "y": 0.022222223,
+        "width": 460,
+        "height": 620,
+        "font": "",
+        "tilt": 14.0,
+        "tiltY": 0.0,
+        "layer": 0,
+        "drip": "normal",
+        "bars": 0,
+        "flow": "",
+        "grow": "bottom",
+        "sense": "normal",
+        "tone": "even",
+        "look": "color",
+        "blend": "none",
+        "depth": false,
+        "split": false,
+        "minutesX": -1.0,
+        "minutesY": -1.0,
+        "minutesW": 0.0,
+        "minutesH": 0.0
+      }
+    ],
+    "overlap": false,
+    "wallpaper": false,
+    "sampleScreen": false
+  },
+  "appearance": {
+    "neonFrame": false
+  }
+}

@@ -1,0 +1,13 @@
+id: "@arc/liquid-glass"
+metadata:
+  displayName:
+    en: ARC Liquid Glass
+    es: ARC Liquid Glass
+  description:
+    es: Vidrio ahumado, reflejos y reactor ARC.
+    en: Smoked glass, highlights and ARC reactor.
+  tags: [toolbar, weg]
+styles:
+  "@seelen/fancy-toolbar": !include toolbar.css
+  "@seelen/weg": !include dock.css
+sharedStyles: !include popovers.css

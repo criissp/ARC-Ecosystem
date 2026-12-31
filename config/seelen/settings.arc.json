@@ -1,0 +1,29 @@
+{
+  "byWidget": {
+    "@seelen/weg": {
+      "hideMode": "Always",
+      "mode": "MinContent",
+      "size": 34,
+      "padding": 6,
+      "margin": 8,
+      "spaceBetweenItems": 6,
+      "delayToShow": 70,
+      "delayToHide": 480,
+      "showInstanceCounter": false
+    },
+    "@seelen/fancy-toolbar": {
+      "enabled": true,
+      "hideMode": "Always",
+      "delayToShow": 40,
+      "delayToHide": 380,
+      "position": "Top",
+      "margin": 0,
+      "padding": 9,
+      "itemSize": 16
+    }
+  },
+  "activeThemes": [
+    "@default/theme",
+    "@arc/liquid-glass"
+  ]
+}

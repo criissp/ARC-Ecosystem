@@ -1,0 +1,12 @@
+dist/
+.build/
+*.exe
+*.dll
+*.lnk
+*.log
+*.bak
+*.tmp
+*.lock
+*.zip
+.env
+.env.*

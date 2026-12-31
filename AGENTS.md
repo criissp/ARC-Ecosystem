@@ -1,0 +1,3 @@
+# ARC Ecosystem development
+
+Use this repository as the canonical public source. Keep edits small. Build and verify before releasing. Do not commit the installed application directories, user profiles, account credentials, caches, media, personal configuration, logs, local paths or third-party binaries. Before each intentional release, update VERSION and Suite version metadata, add a CHANGELOG entry, run Build.ps1 and tests, review the staged diff for private data and licenses, commit and push the source and a matching vX.Y.Z tag to the verified ARC Ecosystem remote. Never push unrelated working directories or continuously sync user files. Preserve attribution and official downloads.

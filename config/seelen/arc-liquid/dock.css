@@ -1,0 +1,34 @@
+:root {--item-inner-spacing:3px;--item-border-radius:30%}
+.taskbar.horizontal {
+ background:
+ linear-gradient(115deg,rgba(255,255,255,.23),transparent 18%,transparent 77%,rgba(198,236,255,.11)),
+ linear-gradient(180deg,rgba(233,247,255,.21),rgba(208,228,255,.08) 42%,rgba(42,62,90,.09) 78%,rgba(255,255,255,.14)),
+ rgba(23,33,50,.53)!important;
+ border-radius:25px!important;
+ backdrop-filter:blur(26px) saturate(175%) brightness(110%);
+ box-shadow:inset 0 0 0 1px rgba(242,252,255,.45),inset 0 2px 2px rgba(255,255,255,.31),inset 0 -2px 3px rgba(196,229,255,.16),0 5px 11px rgba(3,9,25,.28)!important;
+}
+.taskbar.horizontal > .weg-items-container{border-radius:25px!important}
+.taskbar .weg-item:not(.media-session-container) {
+ background:transparent!important;box-shadow:none!important;
+ transition:transform .19s cubic-bezier(.2,.75,.28,1.25),filter .2s ease!important;
+}
+.taskbar .weg-item-icon{filter:drop-shadow(0 2px 2px rgba(0,0,0,.23))}
+.taskbar .weg-item:not(.media-session-container):hover{
+ transform:translateY(-3px) scale(1.17);filter:brightness(1.1) saturate(1.1);
+}
+.taskbar .weg-item:not(.media-session-container):active{transform:scale(.93)}
+.taskbar .weg-item-overlay .weg-item-open-sign{width:4px!important;height:4px!important;background:#f9fbff!important}
+.taskbar .weg-item-overlay .weg-item-open-sign-focused{background:#92efff!important;box-shadow:0 0 5px #5ed8ff}
+.taskbar.horizontal .weg-separator{border-color:rgba(238,250,255,.32)!important}
+.taskbar .media-session-container{background:rgba(12,24,44,.36)!important;border-radius:15px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)!important}
+
+.taskbar.horizontal{
+ border-radius:18px!important;
+ background:linear-gradient(158deg,#ffffff29,transparent 35%,#b7dfff1a),linear-gradient(180deg,#d5e6ff14,#18233211),#14203440!important;
+ box-shadow:inset 0 0 0 1px #f1faff75,inset 0 2px 1px #ffffff36,inset 0 -1px 2px #ffffff24,0 4px 10px #06132c45!important;
+ backdrop-filter:blur(19px) saturate(140%);
+}
+.taskbar.horizontal>.weg-items-container{border-radius:18px!important}
+.taskbar .weg-item:not(.media-session-container):hover{transform:translateY(-2px) scale(1.08)}
+.taskbar .weg-item-overlay .weg-item-open-sign-focused{background:white!important;box-shadow:0 0 2px #0008} .taskbar .weg-item-icon{border-radius:28%!important}

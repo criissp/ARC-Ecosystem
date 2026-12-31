@@ -1,0 +1,26 @@
+isReorderDisabled: false
+left:
+- '@seelen/tb-user-menu'
+
+center:
+- id: arc-music-island
+  scopes: [Media]
+  template: |-
+    const s = mediaSession;
+    if (!s) return Button({content:[Icon({name:"IoMusicalNotes"}),"ARC Music"],tooltip:"Abrir ARC Music",onClick:'open("__MUSIC_LINK_JS__");'});
+    const id = JSON.stringify(s.umid);
+    const cmd = (action) => "invoke(SeelenCommand." + action + ", {id:" + id + "});";
+    const title = s.title || "ARC Music";
+    const artist = s.author || "ARC Music";
+    return [
+      Button({content:[s.thumbnail ? Image({path:s.thumbnail,version:title}) : Icon({name:"IoMusicalNotes"}),Group({content:[title,artist]})],tooltip:title+" · "+artist,onClick:'trigger("@seelen/media-popup");'}),
+      Group({content:s.playing ? ["▎","▎","▎","▎"] : ["·"]}),
+      Button({content:Icon({name:"IoPlaySkipBack"}),tooltip:"Anterior",onClick:cmd("MediaPrev")}),
+      Button({content:Icon({name:s.playing?"IoPause":"IoPlay"}),tooltip:s.playing?"Pausar":"Reproducir",onClick:cmd("MediaTogglePlayPause")}),
+      Button({content:Icon({name:"IoPlaySkipForward"}),tooltip:"Siguiente",onClick:cmd("MediaNext")})
+    ];
+right:
+- id: arc-center
+  template: return Icon({name:"PiToggleLeftFill"});
+  onClick: open("__CONTROL_LINK_JS__");
+- '@seelen/tb-calendar-popup'

@@ -1,0 +1,19 @@
+.slu-std-popover {
+ border-radius:21px!important;
+ background:linear-gradient(135deg,rgba(226,241,255,.13),transparent 60%),color-mix(in srgb,var(--slu-std-bg-color) 86%,transparent)!important;
+ backdrop-filter:blur(32px) saturate(168%);
+ box-shadow:inset 0 0 0 1px rgba(200,228,255,.36),inset 0 2px 1px rgba(255,255,255,.16),0 4px 10px rgba(0,8,24,.24)!important
+}
+
+.slu-std-popover:has(.quick-settings),.slu-std-popover.quick-settings {
+ background:linear-gradient(148deg,#405367ea,#192539ee 53%,#142033ef)!important;
+ border-radius:24px!important;color:#fff!important;backdrop-filter:blur(18px) saturate(140%);
+}
+.quick-settings .radio-buttons-container .radio-button {
+ border-radius:17px!important;min-height:54px!important;flex-direction:row!important;
+ font-size:12px;box-shadow:inset 0 1px 1px #ffffff40,inset 0 0 0 1px #d7edff21;
+}
+.quick-settings .radio-button .svg-icon{height:19px!important;width:19px!important}
+.quick-settings .quick-settings-item{font-size:12px}
+.quick-settings .radio-button:hover{filter:brightness(1.14)}
+.quick-settings .radio-button:active{transform:scale(.97)}

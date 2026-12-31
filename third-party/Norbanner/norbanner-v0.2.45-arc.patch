@@ -1,0 +1,58 @@
+diff --git a/apps/shell/build.rs b/apps/shell/build.rs
+index 5c0d88b..2b522f5 100644
+--- a/apps/shell/build.rs
++++ b/apps/shell/build.rs
+@@ -72,8 +72,8 @@ fn main() {
+     let mut resources = winresource::WindowsResource::new();
+     resources.set_icon("../../assets/brand/norbanner.ico");
+     // Code signing checks that every signed file names the same product.
+-    resources.set("ProductName", "Norbanner");
+-    resources.set("FileDescription", "Norbanner shell");
++    resources.set("ProductName", "ARC");
++    resources.set("FileDescription", "ARC");
+     // Ensure Microsoft.Windows.Common-Controls 6.0.0.0 is declared so shell
+     // extensions (like utshellext.dll) find modern exports like LoadIconWithScaleDown
+     // (ordinal 381) instead of failing on comctl32 v5 (issue #23).
+diff --git a/apps/shell/src/screen.rs b/apps/shell/src/screen.rs
+index 832b396..5ba3924 100644
+--- a/apps/shell/src/screen.rs
++++ b/apps/shell/src/screen.rs
+@@ -1523,7 +1523,8 @@ impl Screen {
+         // The neon frame along the whole edge, bubbles included; not where
+         // there is no frame around the windows.
+         let mut blob_scene = blob_scene;
+-        if let Some(light) = crate::modules::neon::light(config, state, palette, now)
++        if !self.primary
++            && let Some(light) = crate::modules::neon::light(config, state, palette, now)
+             && self.scene.inner.w > 0.0
+             && !(config.bar.frameless() && self.scene.blobs.is_empty())
+         {
+diff --git a/apps/shell/src/app/desk.rs b/apps/shell/src/app/desk.rs
+index 988be41..9996ea6 100644
+--- a/apps/shell/src/app/desk.rs
++++ b/apps/shell/src/app/desk.rs
+@@ -234,7 +234,8 @@ impl App {
+                 }
+                 .ok()
+                 .map(|()| ComApartment);
+-                let items = desktop_items::list();
++                let mut items = desktop_items::list();
++                items.retain(|item| item.id != desktop_items::RECYCLE_BIN);
+                 let layout = if first {
+                     desktop_items::windows_layout()
+                 } else {
+diff --git a/apps/shell/src/modules/bar.rs b/apps/shell/src/modules/bar.rs
+index 36402b5..3bc2d62 100644
+--- a/apps/shell/src/modules/bar.rs
++++ b/apps/shell/src/modules/bar.rs
+@@ -1588,6 +1588,10 @@ fn folders(
+ /// the name is known, the part of the title after the last " - ", which is
+ /// where most apps put their own name.
+ fn app_label(ui: &Ui, active: &crate::state::ActiveWindow) -> String {
++    let id = active.app_id.to_ascii_lowercase();
++    if id == "app.norbanner.settings" || id.ends_with(r"\norbanner-settings.exe") || id.ends_with(r"\arc identity\music\arc.exe") {
++        return "ARC".into();
++    }
+     ui.state.icons.name(&active.app_id).unwrap_or_else(|| {
+         active
+             .title

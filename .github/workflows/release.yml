@@ -1,0 +1,44 @@
+name: Build and publish ARC
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: powershell
+        run: .\Build.ps1
+      - name: Test
+        shell: powershell
+        run: .\tests\Verify.ps1
+      - name: Package
+        shell: powershell
+        run: |
+          $version = (Get-Content VERSION -Raw).Trim()
+          $name = "ARC-Ecosystem-v$version.zip"
+          if ($env:GITHUB_REF -like 'refs/tags/*' -and $env:GITHUB_REF_NAME -ne "v$version") { throw 'Tag/version mismatch' }
+          Compress-Archive -Path Build.ps1,Build-Norbanner.ps1,Install.ps1,README.md,LICENSE,CHANGELOG.md,THIRD_PARTY.md,VERSION,src,assets,config,third-party,dist,tests -DestinationPath $name
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ARC-Ecosystem
+          path: ARC-Ecosystem-v*.zip
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ARC-Ecosystem
+      - name: Publish version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" ARC-Ecosystem-v*.zip --repo "$GITHUB_REPOSITORY" --title "ARC Ecosystem $GITHUB_REF_NAME" --generate-notes
