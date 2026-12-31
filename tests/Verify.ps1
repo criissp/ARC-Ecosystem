@@ -12,5 +12,9 @@ $led=Get-Content "$root\config\led.json" -Raw|ConvertFrom-Json
 if($led.Width -lt 1 -or $led.Width -gt 22){throw 'Invalid LED defaults'}
 $files=Get-ChildItem "$root\src","$root\config" -Recurse -File|Where-Object{$_.Extension -in '.cs','.xaml','.json','.yml','.template','.css'}
 if($files|Select-String -Pattern '(?i)[A-Z]:\\+Users\\|BEGIN (RSA |OPENSSH )?PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}'){throw 'Private data found'}
+$theme=Join-Path $root 'config\seelen\arc-liquid'
+if(!(Test-Path "$theme\apps-menu.css") -or (Get-Content "$theme\metadata.yml" -Raw) -notmatch '"@seelen/apps-menu": !include apps-menu.css'){throw 'Applications menu theme not registered'}
+$css=Get-Content "$theme\apps-menu.css" -Raw
+if($css -notmatch '\.apps-menu\s*\{' -or $css -notmatch 'rgba\(14,23,37,\.42\)' -or $css -notmatch 'backdrop-filter: blur'){throw 'Apps menu glass missing'}
 & "$root\Install.ps1" -WhatIf
 Write-Host "ARC $version build/configuration verification passed."

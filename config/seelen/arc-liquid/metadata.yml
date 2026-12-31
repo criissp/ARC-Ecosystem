@@ -6,8 +6,9 @@ metadata:
   description:
     es: Vidrio ahumado, reflejos y reactor ARC.
     en: Smoked glass, highlights and ARC reactor.
-  tags: [toolbar, weg]
+  tags: [toolbar, weg, apps-menu]
 styles:
   "@seelen/fancy-toolbar": !include toolbar.css
   "@seelen/weg": !include dock.css
+  "@seelen/apps-menu": !include apps-menu.css
 sharedStyles: !include popovers.css

@@ -9,7 +9,7 @@ $startup=[Environment]::GetFolderPath('Startup')
 $arc=Join-Path $local 'ARC Identity'
 $links=Join-Path $arc 'Links'
 $cache=Join-Path $arc 'Downloads'
-if($WhatIfPreference){Write-Host "Would install ARC 0.0.1 in $arc, its nine launchers and official apps; no user data copied.";return}
+if($WhatIfPreference){Write-Host "Would install ARC $((Get-Content "$root\VERSION" -Raw).Trim()) in $arc, its nine launchers and official apps; no user data copied.";return}
 if(-not $PSCmdlet.ShouldProcess($arc,'Install ARC Ecosystem (Windows 10/11 x64)')){return}
 $dirs=@($arc,$links,$cache,$menu,"$arc\Suite","$arc\Island","$arc\Music","$arc\Monitor")
 $dirs|ForEach-Object{New-Item -ItemType Directory -Path $_ -Force|Out-Null}

@@ -1,4 +1,4 @@
-# ARC Ecosystem · 0.0.1
+# ARC Ecosystem · 0.0.2
 
 Un ecosistema de escritorio para Windows inspirado en Liquid Glass: un centro de aplicaciones, controles rápidos, Dynamic Island, marco LED reactivo al audio y widgets de escritorio redimensionables. **Versión preliminar**, Windows 10/11 x64.
 

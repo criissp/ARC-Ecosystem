@@ -1,0 +1,46 @@
+/* ARC Liquid Glass: scoped to Seelen's applications menu. */
+body { background: transparent !important; }
+.apps-menu {
+  background:
+    linear-gradient(145deg, rgba(233,246,255,.16), transparent 35%, rgba(153,201,239,.09)),
+    linear-gradient(180deg, rgba(215,234,255,.08), rgba(9,19,33,.12)),
+    rgba(14,23,37,.42) !important;
+  backdrop-filter: blur(22px) saturate(145%);
+  color: #f5f8fc;
+}
+.apps-menu[data-fullscreen="false"] {
+  border-radius: 23px !important;
+  box-shadow: inset 0 0 0 1px rgba(226,244,255,.44), inset 0 2px 2px rgba(255,255,255,.19),
+              inset 0 -1px 2px rgba(179,214,243,.16), 0 10px 30px rgba(3,10,21,.30) !important;
+}
+.apps-menu .apps-menu-header,
+.apps-menu .apps-menu-footer,
+.apps-menu .apps-menu-body { background: transparent !important; }
+.apps-menu .apps-menu-header input::placeholder { color: rgba(244,249,255,.75); }
+.apps-menu .apps-menu-header button,
+.apps-menu .apps-menu-header select {
+  background: rgba(235,246,255,.12) !important;
+  border: 1px solid rgba(235,246,255,.17);
+  border-radius: 10px;
+}
+.apps-menu .app-icon:not([data-shape="square"]),
+.apps-menu .folder-grid,
+.apps-menu .folder-preview-icon:not([data-shape="square"]) {
+  background-color: rgba(229,242,255,.09) !important;
+}
+.apps-menu .app:hover, .apps-menu .folder:hover {
+  background-color: rgba(226,242,255,.13) !important;
+}
+.apps-menu .app-name, .apps-menu .folder-name, .apps-menu .user-profile {
+  color: #f5f8fc;
+  text-shadow: 0 1px 3px rgba(0,0,0,.65);
+}
+.apps-menu .apps-menu-body::-webkit-scrollbar { width: 7px; }
+.apps-menu .apps-menu-body::-webkit-scrollbar-thumb {
+  background-color: rgba(225,243,255,.3);
+  border-radius: 6px;
+}
+.apps-menu .folder-modal {
+  background: rgba(17,29,43,.78) !important;
+  backdrop-filter: blur(20px) saturate(135%);
+}
