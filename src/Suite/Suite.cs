@@ -10,9 +10,9 @@ using System.Reflection;
 [assembly: AssemblyTitle("ARC Ecosystem")]
 [assembly: AssemblyProduct("ARC Ecosystem")]
 [assembly: AssemblyDescription("ARC Ecosystem")]
-[assembly: AssemblyVersion("0.0.2.0")]
-[assembly: AssemblyFileVersion("0.0.2.0")]
-[assembly: AssemblyInformationalVersion("0.0.2")]
+[assembly: AssemblyVersion("0.0.3.0")]
+[assembly: AssemblyFileVersion("0.0.3.0")]
+[assembly: AssemblyInformationalVersion("0.0.3")]
 
 class Suite : Form {
  [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr h,int attribute,ref int value,int size);
@@ -38,7 +38,7 @@ class Suite : Form {
   var dir=new GlassButton("Ver aplicaciones",Color.FromArgb(190,202,225)){Bounds=new Rectangle(866,37,158,43)};
   dir.Click+=(s,e)=>Open(folder);Controls.Add(dir);
   for(int i=0;i<labels.Length;i++){
-   string label="ARC "+labels[i], target=Path.Combine(folder,label+".lnk");
+   string label="ARC "+labels[i], target=label=="ARC Music"?Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs),@"ARC Ecosystem\ARC Music.lnk"):Path.Combine(folder,label+".lnk");
    var b=new GlassButton(label,accents[i],info[i],names[i],Path.Combine(art,label+".png")){
     Bounds=new Rectangle(24+(i%4)*252,128+(i/4)*190,244,180)
    };
@@ -58,7 +58,7 @@ class Suite : Form {
   Draw(g,"APLICACIONES",9,FontStyle.Bold,Color.FromArgb(156,177,204),new Rectangle(25,101,340,22));
   Draw(g,"08   /   APLICACIONES",9,FontStyle.Regular,Color.FromArgb(105,128,155),new Rectangle(681,105,343,17),TextFormatFlags.Right);
   using(var p=new Pen(Color.FromArgb(37,65,85)))g.DrawLine(p,24,511,1024,511);
-  Draw(g,"ARC Ecosystem   ·   Versión 0.0.2",9,FontStyle.Regular,Color.FromArgb(128,149,174),new Rectangle(24,516,660,24));
+  Draw(g,"ARC Ecosystem   ·   Versión 0.0.3",9,FontStyle.Regular,Color.FromArgb(128,149,174),new Rectangle(24,516,660,24));
  }
  protected override void Dispose(bool disposing){if(disposing)logo.Dispose();base.Dispose(disposing);}
  internal static void Draw(Graphics g,string text,float size,FontStyle style,Color color,Rectangle rect,TextFormatFlags extra=0){

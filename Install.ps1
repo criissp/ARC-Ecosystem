@@ -13,7 +13,7 @@ if($WhatIfPreference){Write-Host "Would install ARC $((Get-Content "$root\VERSIO
 if(-not $PSCmdlet.ShouldProcess($arc,'Install ARC Ecosystem (Windows 10/11 x64)')){return}
 $dirs=@($arc,$links,$cache,$menu,"$arc\Suite","$arc\Island","$arc\Music","$arc\Monitor")
 $dirs|ForEach-Object{New-Item -ItemType Directory -Path $_ -Force|Out-Null}
-if(!(Test-Path "$root\dist\Suite\Suite.exe") -or !(Test-Path "$root\dist\Island\ArcIsland.exe")){& "$root\Build.ps1"}
+if(!(Test-Path "$root\dist\Suite\Suite.exe") -or !(Test-Path "$root\dist\Island\ArcIsland.exe") -or !(Test-Path "$root\dist\Identity\ArcIdentity.exe")){& "$root\Build.ps1"}
 # Never overwrite live settings; back up existing settings before theme changes.
 function Copy-New($source,$dest){if(!(Test-Path -LiteralPath $dest)){Copy-Item -LiteralPath $source -Destination $dest}}
 function Download-Verified($url,$sha,$name){
@@ -32,7 +32,7 @@ if(!$SkipDependencies){
     $nor=Download-Verified 'https://github.com/NobodyNot543/Norbanner/releases/download/v0.2.45/Norbanner-Setup.exe' 'acf63cb6338d74618b74aa3741d976cf52abedcb4d409d8377ef46174ba384bc' 'Norbanner-Setup.exe'
     if(!(Test-Path "$local\Programs\Norbanner\norbanner.exe")){Start-Process -FilePath $nor -Wait}
     $rustify=Download-Verified 'https://github.com/Davidonchik/rustify/releases/download/v0.2.3/Rustify-0.2.3-windows-x86_64.exe' '0d555a24f3573977a6d7b282e39cc06fdb76867211e3e1ba6673efafa411a0c7' 'Rustify-0.2.3.exe'
-    # The verified upstream portable binary is copied intact; the shell shortcut supplies ARC branding.
+    # The verified upstream portable binary is copied intact; local ARC Identity restores branding when safe.
     Copy-New $rustify "$arc\Music\Arc.exe"
     $argus=Download-Verified 'https://github.com/Ray-lea/Argus/releases/download/v0.10.1/Argus_0.10.1_x64.exe' '812d1f60254ccd0c14a24a18b55605aa0f109dde2b6a08b99feb15e0d8238a54' 'Argus_0.10.1_x64.exe'
     Copy-New $argus "$arc\Monitor\argus.exe"
@@ -53,6 +53,7 @@ foreach($process in Get-Process Suite,ArcIsland -ErrorAction SilentlyContinue){
 }
 Copy-Item "$root\dist\Suite\*" "$arc\Suite" -Force
 Copy-Item "$root\dist\Island\*" "$arc\Island" -Force
+Copy-Item "$root\dist\Identity\ArcIdentity.exe" "$arc\ArcIdentity.exe" -Force
 Copy-New "$root\config\led.json" "$arc\Island\led.json"
 Copy-New "$root\config\widgets.json" "$arc\Island\widgets.json"
 Copy-New "$root\assets\Reactor.png" "$arc\Reactor.png"
@@ -83,7 +84,16 @@ foreach($k in $apps.Keys){
 }
 Shortcut "$menu\ARC Ecosystem.lnk" "$arc\Suite\Suite.exe" '' "$arc\Suite\ARC Desktop.ico"
 Shortcut "$arc\Island\Control.lnk" "$arc\Island\ArcIsland.exe" '--center' "$arc\Reactor.ico"
-if(!$NoStartup){Shortcut "$startup\ARC Island.lnk" "$arc\Island\ArcIsland.exe" '' "$arc\Reactor.ico"}
+if(!$NoStartup){
+    Shortcut "$startup\ARC Island.lnk" "$arc\Island\ArcIsland.exe" '' "$arc\Reactor.ico"
+    $taskName='ARC - Restaurar nombre y reactor tras actualizar'
+    $action=New-ScheduledTaskAction -Execute "$arc\ArcIdentity.exe"
+    $repeat=New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 1)
+    $logon=New-ScheduledTaskTrigger -AtLogOn -User (whoami)
+    $options=New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -MultipleInstances IgnoreNew
+    Register-ScheduledTask -TaskName $taskName -Action $action -Trigger @($logon,$repeat) -Settings $options -User (whoami) -Force|Out-Null
+    Start-ScheduledTask -TaskName $taskName
+}
 if(!$SkipSeelenTheme){
     $sl=Join-Path $roaming 'com.seelen.seelen-ui'
     $theme=Join-Path $sl 'themes\arc-liquid'
@@ -102,7 +112,7 @@ if(!$SkipSeelenTheme){
     }else{$config=$defaults}
     $config|ConvertTo-Json -Depth 25|Set-Content -LiteralPath $settings -Encoding UTF8
     if(Test-Path -LiteralPath $toolbar){Copy-New $toolbar "$toolbar.before-arc.bak"}
-    $yml=[IO.File]::ReadAllText("$root\config\seelen\toolbar.yml.template").Replace('__MUSIC_LINK_JS__',("$links\ARC Music.lnk").Replace('\','\\\\')).Replace('__CONTROL_LINK_JS__',("$arc\Island\Control.lnk").Replace('\','\\'))
+    $yml=[IO.File]::ReadAllText("$root\config\seelen\toolbar.yml.template").Replace('__MUSIC_LINK_JS__',("$menu\ARC Music.lnk").Replace('\','\\\\')).Replace('__CONTROL_LINK_JS__',("$arc\Island\Control.lnk").Replace('\','\\'))
     [IO.File]::WriteAllText($toolbar,$yml,[Text.UTF8Encoding]::new($false))
     Write-Host 'Restart Seelen UI to apply ARC Liquid Glass.'
 }
